@@ -94,7 +94,12 @@ export class host extends ServiceOwner {
       ...extends_attribute,
       type: host
     },
-    model: { ...string_attribute, name: "model" }
+    model: { ...string_attribute, name: "model" },
+    dhcpUniqueIdentifier: {
+      ...string_attribute_writable,
+      name: "dhcpUniqueIdentifier",
+      sources: SOURCES_THIS_EXTENDS
+    }
   };
 
   static {

@@ -464,6 +464,14 @@ export class kea extends CoreService {
                 }
               }
               break;
+            case "6": {
+              const dhcpUniqueIdentifier =
+                networkInterface.host?.dhcpUniqueIdentifier;
+              if (dhcpUniqueIdentifier !== undefined) {
+                other["duid"] = dhcpUniqueIdentifier;
+                delete other["hw-address"];
+              }
+            }
           }
 
           const dhcpClientClasses = networkInterface.dhcpClientClasses;
