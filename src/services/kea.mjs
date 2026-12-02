@@ -450,17 +450,14 @@ export class kea extends CoreService {
                 : { "ip-address": addr };
           }
 
-          const other = {
-            "hw-address": k
-          };
+          const identifier = {};
 
           switch (family) {
             case "4":
               {
                 const dhcpClientId = networkInterface.dhcpClientId;
                 if (dhcpClientId !== undefined) {
-                  other["client-id"] = dhcpClientId;
-                  delete other["hw-address"];
+                  identifier["client-id"] = dhcpClientId;
                 }
               }
               break;
@@ -468,21 +465,24 @@ export class kea extends CoreService {
               const dhcpUniqueIdentifier =
                 networkInterface.host?.dhcpUniqueIdentifier;
               if (dhcpUniqueIdentifier !== undefined) {
-                other["duid"] = dhcpUniqueIdentifier;
-                delete other["hw-address"];
+                identifier["duid"] = dhcpUniqueIdentifier.toUpperCase();
               }
             }
           }
 
+          if (Object.keys(identifier).length === 0) {
+            identifier["hw-address"] = k;
+          }
+
           const dhcpClientClasses = networkInterface.dhcpClientClasses;
           if (dhcpClientClasses !== undefined) {
-            other["client-classes"] = [...dhcpClientClasses];
+            identifier["client-classes"] = [...dhcpClientClasses];
           }
 
           return {
             hostname: networkInterface.domainName,
             ...ip,
-            ...other
+            ...identifier
           };
         })
         .sort((a, b) => a.hostname?.localeCompare(b.hostname));
