@@ -298,7 +298,7 @@ export class host extends ServiceOwner {
     }
 
     await generateKnownHosts(
-      this.owner.hosts.values(),
+      this.root.hosts.values(),
       join(dir, "root", ".ssh")
     );
 
